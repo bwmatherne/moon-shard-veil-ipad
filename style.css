@@ -1,0 +1,95 @@
+:root { color-scheme: dark; font-family: Georgia, serif; background: #0b1215; color: #f4e6c6; }
+* { box-sizing: border-box; }
+body { margin: 0; min-height: 100dvh; display: grid; place-items: center; padding: max(12px, env(safe-area-inset-top)) max(12px, env(safe-area-inset-right)) max(12px, env(safe-area-inset-bottom)) max(12px, env(safe-area-inset-left)); }
+main { width: min(840px, 100%); }
+header, #hud, #touch { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+header { margin-bottom: 12px; }
+.eyebrow, #build { color: #a5bdac; font: 700 clamp(9px, 1.6vw, 12px) system-ui; text-transform: uppercase; letter-spacing: .12em; }
+.eyebrow, h1 { margin: 0; }
+h1 { font-size: clamp(23px, 4vw, 42px); }
+#frame { position: relative; width: min(100%, calc((100dvh - 210px) * 5 / 3)); margin: auto; border: 1px solid #577267; }
+canvas { display: block; width: 100%; aspect-ratio: 5/3; image-rendering: pixelated; }
+#menu, #rotate { position: absolute; inset: 0; display: grid; place-content: center; justify-items: center; gap: 8px; text-align: center; padding: 6px; background: #101c20e8; }
+#menu h2, #menu p { margin: 0; }
+#menu p { color: #ced9cb; max-width: 35ch; }
+button, select { border: 1px solid #789586; border-radius: 6px; background: #233d39; color: #f4e6c6; font: 700 14px system-ui; min-height: 38px; padding: 5px 12px; cursor: pointer; }
+button:active, button.held { background: #f4e6c6; color: #192421; }
+#start { background: #dcb865; color: #151a19; }
+label { font: 13px system-ui; }
+#hud, #touch { margin: 6px auto 0; }
+#health { color: #ff8c7c; }
+#touch, #touch button { touch-action: none; user-select: none; }
+#pad {
+  display: grid;
+  place-items: center;
+  flex: 0 0 auto;
+  position: relative;
+  width: 96px;
+  aspect-ratio: 1;
+  border: 2px solid #7288a7;
+  border-radius: 50%;
+  background: #19263c;
+  touch-action: none;
+  cursor: grab;
+}
+#pad:active { cursor: grabbing; }
+#stick {
+  display: block;
+  width: 36px;
+  aspect-ratio: 1;
+  border: 2px solid #a6bed7;
+  border-radius: 50%;
+  background: #34496d;
+  box-shadow: inset -3px -3px #273650;
+  pointer-events: none;
+}
+#pad.held #stick { background: #ffd377; border-color: #ffe6a1; }
+#strike { min-width: 75px; min-height: 55px; }
+#hint { color: #a5bdac; margin: 6px 0 0; text-align: center; font: 12px system-ui; }
+#rotate, [hidden] { display: none !important; }
+@media (pointer: coarse) and (orientation: portrait) {
+  body.playing #rotate { display: grid !important; }
+  body.playing #touch { display: none; }
+}
+@media (max-height: 450px) and (orientation: landscape) {
+  #frame { width: min(calc(100% - 245px), calc((100dvh - 70px) * 5 / 3)); }
+  #touch { position: fixed; bottom: max(14px, env(safe-area-inset-bottom)); left: max(12px, env(safe-area-inset-left)); right: max(12px, env(safe-area-inset-right)); pointer-events: none; }
+  #touch button, #pad { pointer-events: auto; }
+  #hud { max-width: 55%; font-size: 12px; }
+  #hint { display: none; }
+}
+
+:root {
+  font-family: "Courier New", monospace;
+  background: #0c1220;
+  color: #fff1c8;
+}
+header { border-bottom: 3px solid #435778; padding-bottom: 8px; }
+h1 { font-weight: 900; text-transform: uppercase; letter-spacing: .035em; text-shadow: 3px 3px #4e4068; }
+.eyebrow, #build, #hint, label, button, select { font-family: inherit; }
+.eyebrow, #build, #hint { color: #a6bed7; }
+#frame { border: 3px solid #7b91af; box-shadow: 0 0 0 3px #273650; }
+#menu, #rotate { background: #10182ae8; }
+#menu h2 { color: #ffd377; text-transform: uppercase; }
+#menu p { color: #d5dfef; }
+button, select {
+  border-radius: 0;
+  border: 2px solid #7288a7;
+  box-shadow: inset -3px -3px #19263c;
+  background: #34496d;
+  color: #fff1c8;
+}
+#start { background: #ffd377; box-shadow: inset -3px -3px #ae754d; border-color: #ffe6a1; }
+button:active, button.held { background: #ffdc8a; color: #171d31; box-shadow: inset 2px 2px #ad754d; }
+
+#audio-controls { display: flex; align-items: center; gap: 8px; }
+#listen { min-height: 30px; padding: 3px 8px; }
+#audio-status { font-size: 12px; }
+
+#location { text-align: center; }
+#route { display: block; margin-top: 2px; color: #a6bed7; }
+#health, #crests { white-space: nowrap; }
+
+#pwa-panel { margin: 6px auto 0; text-align: center; font-size: 12px; color: #a6bed7; }
+#pwa-panel button { margin-left: 8px; }
+body:is([data-game-state="play"], [data-game-state="pause"]) #pwa-panel { display: none; }

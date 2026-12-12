@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Moon Shard Veil</title>
+<meta name="theme-color" content="#0c1220">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<link rel="stylesheet" href="style.css">
+<script src="game.js" defer></script>
+<script src="pwa.js" defer></script>
+</head>
+<body>
+<main>
+<header><div><p class="eyebrow">An adventure beneath the moon</p><h1>Moon Shard Veil</h1></div><span id="build">iPad edition · 1.0.0</span></header>
+<div id="frame">
+<canvas width="480" height="288" aria-label="Moon Shard Veil dungeon"></canvas>
+<section id="menu">
+<h2 id="menu-title">The Moonlit Ruins</h2>
+<p id="menu-copy">Explore the ruins, recover three crests, and open the Moon Vault.</p>
+<button id="start">Enter the ruins</button>
+<button id="exit" hidden>Exit to title</button>
+<label>Control Type <select id="control"><option>Touchscreen</option><option>Computer</option></select></label>
+<div id="audio-controls">
+<label><input id="sound" type="checkbox" checked> Sound</label>
+<button id="listen">Play theme</button>
+</div>
+<p id="audio-status" role="status" hidden></p>
+</section>
+<div id="rotate">Turn your device sideways to explore.</div>
+</div>
+<div id="hud" hidden><span id="health"></span><div id="location"><span id="objective"></span><small id="route"></small></div><span id="crests"></span><button id="pause" aria-label="Pause">Ⅱ</button></div>
+<div id="touch" hidden>
+<div id="pad" role="group" aria-label="Movement joystick"><span id="stick" aria-hidden="true"></span></div>
+<button data-key="attack" id="strike">Strike</button>
+</div>
+<footer id="pwa-panel" hidden>
+<span id="offline-status" role="status">Preparing offline play…</span>
+<button id="apply-update" hidden>Update game</button>
+</footer>
+<p id="hint">Keyboard · arrows or WASD to move · Space to strike · E or Esc to pause</p>
+</main>
+</body>
+</html>
